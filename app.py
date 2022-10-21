@@ -1,6 +1,7 @@
 import os
 from flask import Flask, render_template, redirect, request, url_for, send_from_directory, session
 from peliculas import PeliculasDB
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__);
 app.secret_key = 'secret_key'
@@ -58,15 +59,14 @@ def admin():
         return redirect(url_for('loginForm'))
 
 #RUTAS DE GUARDADO DE DATOS Y BORRADO
-@app.route("/admin/guardar", methods = ['POST'])
+@app.route("/admin/guardar", methods = ['GET', 'POST'])
 def admin_guardar():
     if "username" in session:
 
         _nombre = request.form["nombreForm"]
         _sinopsis = request.form["sinopsisForm"]
         _img = request.files["imgForm"]
-
-        _img.save("templates/images/" + _nombre + '.jpg')
+        _img.save("templates/images/"+_nombre+".jpg")
 
         PDB = PeliculasDB();
         PDB.agregar(img=_img.filename, nombre=_nombre, sinopsis=_sinopsis);
