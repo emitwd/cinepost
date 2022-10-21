@@ -1,7 +1,12 @@
 import os
-from flask import Flask, render_template, redirect, request, url_for, send_from_directory, session
+
+#!FLASK
+from flask import Flask, render_template
+from flask import redirect, request, url_for
+from flask import send_from_directory, session
+
+#!DATABASE
 from peliculas import PeliculasDB
-from werkzeug.utils import secure_filename
 
 app = Flask(__name__);
 app.secret_key = 'secret_key'
@@ -11,7 +16,6 @@ app.secret_key = 'secret_key'
 def index():
     PDB = PeliculasDB();
     peliculas = PDB.consulta();
-    print(peliculas)
     return render_template('index.html', _peliculas=peliculas)
 
 # ! RUTA DE LOGEO
@@ -59,11 +63,10 @@ def admin():
     else:
         return redirect(url_for('loginForm'))
 
-#RUTAS DE GUARDADO DE DATOS Y BORRADO
+# ! RUTAS DE GUARDADO DE DATOS Y BORRADO
 @app.route("/admin/guardar", methods = ['GET', 'POST'])
 def admin_guardar():
     if "username" in session:
-
         _nombre = request.form["nombreForm"]
         _sinopsis = request.form["sinopsisForm"]
         _img = request.files["imgForm"]
@@ -73,8 +76,8 @@ def admin_guardar():
         PDB.agregar(img=_nombre+'.jpg', nombre=_nombre, sinopsis=_sinopsis);
 
         return redirect(url_for('admin'))
-    else:
-        return redirect(url_for('login'))
+
+    return redirect(url_for("login"))
     
 
 @app.route("/admin/borrar/<id>", methods = ['POST'])
@@ -83,6 +86,7 @@ def admin_borrar(id):
         PDB = PeliculasDB();
         PDB.borrar(id=id);
         return redirect(url_for('admin'))
+    return redirect(url_for("login"))
     
 
 if __name__ == "__main__":

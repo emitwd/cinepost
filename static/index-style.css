@@ -4,55 +4,30 @@
     font-family: sans-serif;
 }
 
-.contenedor_padre{
+.contenedor{
+    display: flex;
+    flex-direction: column;
+
+}
+
+.contenedor_peliculas{
     display: flex;
     flex-wrap: wrap;
-    overflow: hidden;
+    width: 480px;
+    min-width: 480px;
     
-    justify-content: center;
-    align-items: center;
-    margin-top: 100px;
-
 }
 
 .box{
     overflow: hidden;
-    display: flex;
-    justify-content: space-between;
-    
-    width: 320px;
-    min-width: 320px;
-    height: 210px;
-    
-    margin: 10px;
-    
-    font-size: 10px;
-
-    background-color: aliceblue;
+    width: 120px;
+    min-width: 120px;
+    height: 180px;
     border: 1px solid black;
 }
+
 .box-poster{
     width: 120px;
-    
-}
-
-.titulo{
-    text-align: center;
-    font-size: 15px;
-}
-
-.sinopsis{
-    height: 100px;
-    overflow: scroll;
-}
-
-.sinopsis::-webkit-scrollbar{
-    display: none;
-}
-.box-info{
-    height: 200px;
-    padding: 10px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+    height: 180px;
+    overflow: hidden;
 }
