@@ -15,6 +15,8 @@ def index():
 # ! RUTA DE LOGEO
 @app.route("/login")
 def loginForm():
+    if 'username' in session:
+        return redirect(url_for('admin'))
     return render_template("auth/login.html")
 
 @app.route("/login/", methods=['POST'])
@@ -65,9 +67,11 @@ def admin_guardar():
         _img.save("templates/images/"+_nombre+'.jpg')
 
         PDB = PeliculasDB();
-        PDB.agregar(nombre=_nombre, sinopsis=_sinopsis, img=_img);
+        PDB.agregar(img=_img, nombre=_nombre, sinopsis=_sinopsis);
 
         return redirect(url_for('admin'))
+    else:
+        return redirect(url_for('login'))
     
 
 @app.route("/admin/borrar/<id>", methods=["POST"])

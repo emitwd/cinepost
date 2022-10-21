@@ -28,6 +28,3 @@ class PeliculasDB():
         cur = con.cursor();
         cur.execute(consulta);
         return cur.fetchall()
-
-d = PeliculasDB();
-d.agregar(nombre='dada', sinopsis='dada', img='adad')
