@@ -11,6 +11,7 @@ app.secret_key = 'secret_key'
 def index():
     PDB = PeliculasDB();
     peliculas = PDB.consulta();
+    print(peliculas)
     return render_template('index.html', _peliculas=peliculas)
 
 # ! RUTA DE LOGEO
@@ -66,10 +67,10 @@ def admin_guardar():
         _nombre = request.form["nombreForm"]
         _sinopsis = request.form["sinopsisForm"]
         _img = request.files["imgForm"]
-        _img.save("templates/images/"+_nombre+".jpg")
+        _img.save(f"templates/images/"+f"{_nombre}.jpg")
 
         PDB = PeliculasDB();
-        PDB.agregar(img=_img.filename, nombre=_nombre, sinopsis=_sinopsis);
+        PDB.agregar(img=_nombre+'.jpg', nombre=_nombre, sinopsis=_sinopsis);
 
         return redirect(url_for('admin'))
     else:
