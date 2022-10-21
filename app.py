@@ -58,7 +58,7 @@ def admin():
         return redirect(url_for('loginForm'))
 
 #RUTAS DE GUARDADO DE DATOS Y BORRADO
-@app.route("/admin/guardar", methods=["POST"])
+@app.route("/admin/guardar", methods = ['POST', 'GET'])
 def admin_guardar():
     if "username" in session:
         _nombre = request.form["nombreForm"]
@@ -74,7 +74,7 @@ def admin_guardar():
         return redirect(url_for('login'))
     
 
-@app.route("/admin/borrar/<id>", methods=["POST"])
+@app.route("/admin/borrar/<id>", methods = ['POST', 'GET'])
 def admin_borrar(id):
     if 'username' in session:
         PDB = PeliculasDB();
