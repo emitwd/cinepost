@@ -61,13 +61,15 @@ def admin():
 @app.route("/admin/guardar", methods = ['POST', 'GET'])
 def admin_guardar():
     if "username" in session:
+
         _nombre = request.form["nombreForm"]
         _sinopsis = request.form["sinopsisForm"]
         _img = request.files["imgForm"]
-        _img.save("templates/images/"+_nombre+'.jpg')
+
+        _img.save("templates/images/" + _nombre + '.jpg')
 
         PDB = PeliculasDB();
-        PDB.agregar(img=_img, nombre=_nombre, sinopsis=_sinopsis);
+        PDB.agregar(img=_img.filename, nombre=_nombre, sinopsis=_sinopsis);
 
         return redirect(url_for('admin'))
     else:
