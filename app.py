@@ -11,7 +11,7 @@ app.config['MYSQL_DATABASE_DB'] = 'flask'
 app.config['MYSQL_DATABASE_HOST'] = 'localhost'
 mysql.init_app(app)
 
-#RUTA INICIAL
+# ! RUTA INICIAL
 @app.route("/")
 def index():
     con = mysql.connect()
@@ -33,7 +33,7 @@ def index():
     con.close()
     return render_template('index.html', _peliculas=peliculas)
 
-#RUTA DE LOGEO
+# ! RUTA DE LOGEO
 @app.route("/login")
 def loginForm():
     return render_template("auth/login.html")
@@ -59,12 +59,12 @@ def logout():
         session.pop('username')
         return redirect(url_for('index'))
 
-#RUTA DE IMAGENES
+# ! RUTA DE IMAGENES
 @app.route("/images/<img>")
 def images(img):
     return send_from_directory(os.path.join('templates/images/'), img)
 
-#RUTAS ADMINISTRATIVAS SOLO CON PERMISOS
+# ! RUTAS ADMINISTRATIVAS SOLO CON PERMISOS
 @app.route("/admin")
 def admin():
     if 'username' in session:
