@@ -1,0 +1,22 @@
+{% extends 'index_base.html' %}
+
+{% block contenedor_padre %}
+<!--CONTENEDOR PRINCIPAL-->
+<div class="contenedor_padre">
+
+    {% for pelicula in _peliculas %}
+        <div class="box">
+            <img class="box-poster" src="images/{{ pelicula[1] }}" alt="{{ pelicula[2] }}">
+            <div class="box-info">
+                <div>
+                    <h5 class="titulo">{{ pelicula[2] }}</h5>
+                    <p class="sinopsis" >{{ pelicula[3] }}</p>
+                </div>
+              <a href="#" class="btn btn-primary">Ver pelicula</a>
+            </div>
+        </div>
+    {% endfor %}
+    
+
+</div>
+{% endblock %}

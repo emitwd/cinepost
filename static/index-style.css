@@ -1,0 +1,58 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+.contenedor_padre{
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+    
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+
+}
+
+.box{
+    overflow: hidden;
+    display: flex;
+    justify-content: space-between;
+    
+    width: 320px;
+    min-width: 320px;
+    height: 210px;
+    
+    margin: 10px;
+    
+    font-size: 10px;
+
+    background-color: aliceblue;
+    border: 1px solid black;
+}
+.box-poster{
+    width: 120px;
+    
+}
+
+.titulo{
+    text-align: center;
+    font-size: 15px;
+}
+
+.sinopsis{
+    height: 100px;
+    overflow: scroll;
+}
+
+.sinopsis::-webkit-scrollbar{
+    display: none;
+}
+.box-info{
+    height: 200px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}

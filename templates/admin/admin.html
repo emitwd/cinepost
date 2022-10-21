@@ -1,0 +1,75 @@
+{% extends 'admin/admin_base.html' %}
+
+{% block contenedor_padre %}
+    
+
+<!--CONTENEDOR PRINCIPAL-->
+<div class="contenedor_padre">
+
+
+    <!--CONTENEDOR DEL FORMULARIO PARA AGREGAR PELICULA-->
+    <div class="contenedor_formulario">
+        <form class="row" action="admin/guardar" method="post" enctype="multipart/form-data">
+
+            <div class="formcolumna">
+                <label for="formFileMultiple" class="form-label">NOMBRE</label>
+                <input class="form-control" type="text" name="nombreForm" placeholder="escribe el nombre" autocomplete="off">
+            </div>
+            
+            <div class="formcolumna">
+                <label for="formFileMultiple" class="form-label">SINOPSIS</label>
+                <input class="form-control" type="text" name="sinopsisForm" placeholder="escribe la sinopsis" autocomplete="off">
+            </div>
+                
+            <div class="formcolumna" >
+                <label for="formFileMultiple" class="form-label">IMAGEN</label>
+                <input class="form-control" type="file" name="imgForm" >
+            </div>
+                
+            <div class="formcolumna">
+                <button class="btn btn-outline-success" type="submit">Guardar</button>
+            </div>
+
+        </form>
+    </div>
+    
+
+    <div class="contenedor_tabla">
+
+        <!--TABLA DE PELICULAS ADMINISTRATIVA-->
+        <!--ESTO ES UN BUCLE QUE CREA UN DIV CON LA CLASE tabla1 CADA QUE UNA PELICULA ES AGREGADA-->
+        {% for pelicula in _peliculas %} 
+        <div class="tabla">
+
+            <div class="img"><!-- IMAGEN-->
+                <img width="100px" src="/images/{{ pelicula[1] }}" alt="{{ pelicula[2] }}">
+            </div>
+            
+            <div class="tablaInfo"><!--NOMBRE Y SINOPSIS-->
+
+                <!--NOMBRE-->
+                <label for="formFileMultiple" class="form-label">{{ pelicula[2] }}</label>
+
+                <!--SINOPSIS-->
+                <label for="formFileMultiple" class="form-label">{{ pelicula[3] }}</label>
+
+                <div class="row">
+                    <form class="col" action="admin/borrar/{{ pelicula[0] }}" method="post">
+                        <button class="btn btn-outline-danger" type="submit">BORRAR</button>
+                    </form>
+    
+                    <form class="col" action="admin/editar/{{ pelicula[0] }}" method="post">
+                        <button type="submit" class="btn btn-outline-warning">EDITAR</button>
+                    </form>
+                </div>
+                
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
