@@ -2,21 +2,35 @@
 
 {% block contenedor_padre %}
 <!--CONTENEDOR PRINCIPAL-->
-<div class="container mt-5">
+<div class="container">
 
-    <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12">
-        <h4>RECIENTES</h4>
-        {% for pelicula in _peliculas %}
-        <div class="card" style="width: 18rem;">
-        <img src="images/{{ pelicula[1] }}" class="card-img-top" alt="{{ pelicula[2] }}">
-        <div class="card-body">
-            <h5 class="card-title">{{ pelicula[2] }} [ACCION]</h5>
-            <p class="card-text">{{ pelicula[3] }}</p>
-            <a href="#" class="btn btn-primary">GO</a>
+    <div class="row mt-4">
+
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-4">
+            <div class="row">
+                <h4>Agregado recientemente</h4>
+                {% for pelicula in _peliculas %}
+
+                <div class="card " style="width: 10rem;">
+                <a href="">
+                    <img src="images/{{ pelicula[1] }}" class="card-img-top" alt="{{ pelicula[2] }}">
+                </a>
+    
+                </div>
+
+                {% endfor %}
+            </div>
+            
         </div>
+    
+        <div class="col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-4">
+            <div class="row">
+            </div>
         </div>
-        {% endfor %}
+
     </div>
+
+    
 
 </div>
 {% endblock %}

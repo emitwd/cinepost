@@ -22,7 +22,7 @@ try:
             table="""CREATE TABLE IF NOT EXISTS peliculas (id serial not null primary key,
                     img VARCHAR(244) not null , 
                     nombre VARCHAR(244) not null , 
-                    sinopsis VARCHAR(244) not null);"""
+                    sinopsis VARCHAR(544) not null);"""
             try:
                 con = self.conDatabase
                 cur = con.cursor()
