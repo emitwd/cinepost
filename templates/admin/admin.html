@@ -1,75 +1,94 @@
 {% extends 'admin/admin_base.html' %}
 
 {% block contenedor_padre %}
+
+    <div class="container mt-5 mb-5">
+        <div class="row">
+
+            <div class="background-white col-sm-12 col-md-4 col-lg-4 col-xl-4 p-4">
+                <form action="admin/guardar" method="post" enctype="multipart/form-data" >
+                    <div class="mb-3">
+                        <label for="nombreForm" class="form-label">Titulo</label>
+                        <input name="nombreForm" autofocus type="text" id="nombreForm" class="form-control" placeholder="Escribe el titulo de la pelicula">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="sinopsisForm" class="form-label">Sinopsis</label>
+                        <textarea name="sinopsisForm"  class="form-control" id="sinopsisForm" placeholder="Sinopsis de la pelicula"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="imgForm" class="form-label">Poster</label>
+                        <input name="imgForm" type="file" class="form-control" id="imgForm" >
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="categoria" class="form-label">Category</label>
+                        <select name="categoriaForm" class="form-select" id="categoria">
+                            <option selected value="1">Acción</option>
+                            <option value="2">Romance</option>
+                            <option value="3">Terror</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <button type="submit" class="btn btn-outline-primary">Guardar</button>
+                    </div>                      
+                </form>
+            </div>
+
+            <div class="background-white col-sm-12 col-md-8 col-lg-8 col-xl-8 p-4">
+                <table class="table table-striped table-hover" >
+
+                    <thead>
+                      <tr class="table-dark">
+                        <th scope="col" >ID</th>
+                        <th scope="col">IMAGEN</th>
+                        <th scope="col">NOMBRE</th>
+                        <th scope="col">SINOPSIS</th>
+                        <th scope="col">CATEGORIA</th>
+                        <th scope="col">   </th>
+                        
+                      </tr>
+                    </thead>
     
+                    <tbody>
 
-<!--CONTENEDOR PRINCIPAL-->
-<div class="contenedor_padre">
+                    {% for pelicula in _peliculas %} 
+                      <tr class="table-dark">
+                        
+                        <th scope="row">
+                            {{ pelicula[0] }}
+                        </th>
+                        
+                        <td>{{ pelicula[1] }}</td>
+                        
+                        <td>{{ pelicul[2] }}</td>
 
+                        <td style="font-size: 10px;">
+                            {{ pelicula[3] }}
+                        </td>
 
-    <!--CONTENEDOR DEL FORMULARIO PARA AGREGAR PELICULA-->
-    <div class="contenedor_formulario">
-        <form class="row" action="admin/guardar" method="post" enctype="multipart/form-data">
+                        <td>Acción</td>
 
-            <div class="formcolumna">
-                <label for="formFileMultiple" class="form-label">NOMBRE</label>
-                <input class="form-control" type="text" name="nombreForm" placeholder="escribe el nombre" autocomplete="off">
-            </div>
-            
-            <div class="formcolumna">
-                <label for="formFileMultiple" class="form-label">SINOPSIS</label>
-                <input class="form-control" type="text" name="sinopsisForm" placeholder="escribe la sinopsis" autocomplete="off">
-            </div>
-                
-            <div class="formcolumna" >
-                <label for="formFileMultiple" class="form-label">IMAGEN</label>
-                <input class="form-control" type="file" name="imgForm" >
-            </div>
-                
-            <div class="formcolumna">
-                <button class="btn btn-outline-success" type="submit">Guardar</button>
-            </div>
+                        <td>
+                            <form action="admin/borrar/{{ pelicula[0] }}" method="post">
+                                <button type="submit" class="btn btn-danger">Borrar</button>
+                            </form>
+                        </td>
 
-        </form>
-    </div>
+                      </tr>
+                    {% endfor %}
+
+                    </tbody>
     
-
-    <div class="contenedor_tabla">
-
-        <!--TABLA DE PELICULAS ADMINISTRATIVA-->
-        <!--ESTO ES UN BUCLE QUE CREA UN DIV CON LA CLASE tabla1 CADA QUE UNA PELICULA ES AGREGADA-->
-        {% for pelicula in _peliculas %} 
-        <div class="tabla">
-
-            <div class="img"><!-- IMAGEN-->
-                <img width="100px" src="/images/{{ pelicula[1] }}" alt="{{ pelicula[2] }}">
-            </div>
-            
-            <div class="tablaInfo"><!--NOMBRE Y SINOPSIS-->
-
-                <!--NOMBRE-->
-                <label for="formFileMultiple" class="form-label">{{ pelicula[2] }}</label>
-
-                <!--SINOPSIS-->
-                <label for="formFileMultiple" class="form-label">{{ pelicula[3] }}</label>
-
-                <div class="row">
-                    <form class="col" action="admin/borrar/{{ pelicula[0] }}" method="post">
-                        <button class="btn btn-outline-danger" type="submit">BORRAR</button>
-                    </form>
-    
-                    <form class="col" action="admin/editar/{{ pelicula[0] }}" method="post">
-                        <button type="submit" class="btn btn-outline-warning">EDITAR</button>
-                    </form>
-                </div>
-                
-            </div>
-
+                </table>
         </div>
-        {% endfor %}
-
+    </div>
+        
     </div>
 
-</div>
+
 
 {% endblock %}
+    
