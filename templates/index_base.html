@@ -15,7 +15,17 @@
         <!-- Navbar content -->
         <div class="container-fluid">
             <a class="navbar-brand" href="/">CINEPOST</a>
-            <a class="navbar-brand" href="/login">LOGIN</a>
+            {% if 'username' in session %}
+            <div class="navbar-brand" >
+                <a class="navbar-brand" href="/">MI CUENTA</a>
+                <a class="navbar-brand" href="/admin">ADMIN</a>
+            </div>
+            {% else %}
+            <div class="navbar-brand">
+                <a href="/login">LOGIN</a>
+            </div>
+            {% endif %}
+            
         </div>
     </nav>
     {% block contenedor_padre %}
