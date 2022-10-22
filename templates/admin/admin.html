@@ -42,12 +42,9 @@
 
                     <thead>
                       <tr class="table-dark">
-                        <th scope="col" >ID</th>
-                        <th scope="col">IMAGEN</th>
                         <th scope="col">NOMBRE</th>
-                        <th scope="col">SINOPSIS</th>
                         <th scope="col">CATEGORIA</th>
-                        <th scope="col">   </th>
+                        <th scope="col">ACCION</th>
                         
                       </tr>
                     </thead>
@@ -57,17 +54,7 @@
                     {% for pelicula in _peliculas %} 
                       <tr class="table-dark">
                         
-                        <th scope="row">
-                            {{ pelicula[0] }}
-                        </th>
-                        
-                        <td>{{ pelicula[1] }}</td>
-                        
                         <td>{{ pelicula[2] }}</td>
-
-                        <td style="font-size: 10px;">
-                            {{ pelicula[3] }}
-                        </td>
 
                         <td>Acción</td>
 
